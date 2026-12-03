@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://otousche-crypto.github.io/charpente-guadeloupe/sitemap.xml
