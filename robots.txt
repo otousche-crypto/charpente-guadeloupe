@@ -35,4 +35,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://otousche-crypto.github.io/charpente-guadeloupe/sitemap.xml
+Sitemap: https://toitsetbois971.fr/sitemap.xml
