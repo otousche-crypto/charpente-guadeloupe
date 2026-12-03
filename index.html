@@ -36,6 +36,7 @@
   "image": "https://otousche-crypto.github.io/charpente-guadeloupe/images/og-image.jpg",
   "logo": "https://otousche-crypto.github.io/charpente-guadeloupe/logo/toits-et-bois.png",
   "telephone": "+590690364304",
+  "email": "fredtousche@gmail.com",
   "address": { "@type": "PostalAddress", "addressRegion": "Guadeloupe", "addressCountry": "GP" },
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Guadeloupe" },
@@ -312,6 +313,14 @@
   .contact-form .btn { justify-content: center; border: 0; cursor: pointer; margin-top: 4px; }
   .contact-form .btn:disabled { opacity: .6; cursor: wait; transform: none; }
   .form-status { font-size: 0.92rem; min-height: 1.2em; }
+  .contact-form[hidden] { display: none; }
+  .mail-card p { color: var(--ink-soft); }
+  .mail-link { font-family: "Bricolage Grotesque"; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--wood-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .mail-link:hover { color: var(--wood); }
+  .mail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .mail-actions .btn { flex: 1 1 180px; justify-content: center; margin: 0; }
+  .contact-form .btn-copy { background: transparent; color: var(--ink); border: 1.5px solid #cdbfa9; cursor: pointer; font: inherit; font-weight: 600; }
+  .contact-form .btn-copy:hover { border-color: var(--wood); color: var(--wood-dark); }
   .form-status.ok { color: var(--green); font-weight: 600; }
   .form-status.err { color: var(--red); }
   .hp { display: none; }
@@ -629,7 +638,7 @@
         <div>
           <span class="eyebrow" style="color:#f0b27a">Devis gratuit</span>
           <h2 style="margin-top:14px">Un projet de toiture ou de charpente ?</h2>
-          <p>Appelez-nous directement ou laissez-nous un message : on vous recontacte rapidement pour organiser une visite et établir votre devis, sans engagement.</p>
+          <p>Appelez-nous directement ou écrivez-nous : on vous recontacte rapidement pour organiser une visite et établir votre devis, sans engagement.</p>
           <div class="cta-phones">
             <a class="phone-btn" href="tel:+590690364304" style="--c:var(--red);background:var(--red)">
               <span class="ic"><svg><use href="#i-phone"/></svg></span>
@@ -641,7 +650,18 @@
             </a>
           </div>
         </div>
-        <form class="contact-form" id="contactForm" novalidate>
+        <div class="contact-form mail-card">
+          <h3>Demande de devis par email</h3>
+          <p>Décrivez votre projet en quelques lignes : commune, type de toiture, et quelques photos si possible.</p>
+          <a class="mail-link" href="mailto:fredtousche@gmail.com?subject=Demande%20de%20devis">fredtousche@gmail.com</a>
+          <div class="mail-actions">
+            <a class="btn btn-primary" href="mailto:fredtousche@gmail.com?subject=Demande%20de%20devis">Écrire un email</a>
+            <button type="button" class="btn btn-copy" id="copyMail" data-mail="fredtousche@gmail.com">Copier l'adresse</button>
+          </div>
+          <p class="form-status" id="copyStatus" role="status"></p>
+        </div>
+        <!-- Formulaire Web3Forms mis de côté : retirer l'attribut hidden pour le réactiver -->
+        <form class="contact-form" id="contactForm" novalidate hidden>
           <h3>Demande de devis</h3>
           <input type="hidden" name="access_key" value="3036b64c-a4ec-4a6e-b4de-1b0d345aeeee">
           <input type="hidden" name="subject" value="Nouvelle demande depuis le site">
@@ -767,6 +787,23 @@
     }
   });
   form.addEventListener('input', e => e.target.classList.remove('invalid'));
+
+  const copyBtn = document.getElementById('copyMail');
+  const copyStatus = document.getElementById('copyStatus');
+  copyBtn.addEventListener('click', async () => {
+    const mail = copyBtn.dataset.mail;
+    try {
+      await navigator.clipboard.writeText(mail);
+    } catch {
+      const t = document.createElement('textarea'); t.value = mail; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    copyBtn.textContent = 'Adresse copiée ✓';
+    copyStatus.className = 'form-status ok';
+    copyStatus.textContent = 'Collez-la dans votre messagerie pour nous écrire.';
+    clearTimeout(copyBtn._t);
+    copyBtn._t = setTimeout(() => { copyBtn.textContent = "Copier l'adresse"; copyStatus.textContent = ''; }, 3000);
+  });
 
   const lb = document.getElementById('lightbox');
   document.querySelectorAll('.shot img').forEach(img => img.addEventListener('click', () => {
