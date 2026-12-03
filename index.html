@@ -317,10 +317,12 @@
   .hp { display: none; }
 
   /* Footer */
-  footer { background: var(--night); color: rgba(255,255,255,.65); padding: 50px 0 40px; font-size: 0.9rem; }
-  footer a[href^="tel:"] { color: #fff; text-decoration: none; }
+  footer { background: var(--bg-alt); color: var(--ink-soft); border-top: 1px solid var(--line); padding: 50px 0 40px; font-size: 0.9rem; }
+  footer a[href^="tel:"] { color: var(--ink); font-weight: 600; text-decoration: none; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
   footer .logo { color: #fff; }
+  footer .logo-img { background: none; box-shadow: none; padding: 0; }
+  footer .logo-img img { height: auto; width: min(380px, 100%); }
 
   /* Floating call (mobile) */
   .float-call { display: none; }
@@ -641,7 +643,7 @@
         </div>
         <form class="contact-form" id="contactForm" novalidate>
           <h3>Demande de devis</h3>
-          <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
+          <input type="hidden" name="access_key" value="3036b64c-a4ec-4a6e-b4de-1b0d345aeeee">
           <input type="hidden" name="subject" value="Nouvelle demande depuis le site">
           <input type="hidden" name="from_name" value="Site Frédéric &amp; William">
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
@@ -678,9 +680,8 @@
 
 <footer>
   <div class="wrap">
-    <a href="#top" class="logo">
-      <span class="logo-mark"><svg><use href="#i-house"/></svg></span>
-      <span><strong>Frédéric &amp; William</strong><span>Artisans charpentiers couvreurs</span></span>
+    <a href="#top" class="logo logo-img" aria-label="Toits et Bois — retour en haut de page">
+      <img src="logo/logo-footer.webp" alt="Toits et Bois — Travaux de charpente" width="760" height="323" loading="lazy">
     </a>
     <div>Charpente, couverture, étanchéité, nettoyage et peinture de toiture — Guadeloupe (971)<br>Frédéric : <a href="tel:+590690364304">0690 36 43 04</a> · William : <a href="tel:+590691274764">0691 27 47 64</a></div>
     <div>© <span id="year"></span> Frédéric &amp; William</div>
